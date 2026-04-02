@@ -1,0 +1,19 @@
+#!/bin/bash
+
+set -e
+
+for archive in ${1}; do
+    archive_sha512_file="${archive}.sha512"
+    if [[ ! -f "${archive_sha512_file}" ]]; then
+        echo "SHA512 not found: [${archive_sha512_file}]"
+        exit 1
+    fi
+
+    archive_sha512_hash=$(sha512sum "${archive}" | awk '{print $1}')
+    archive_sha512_file_hash=$(tr -d '\r' < ${archive_sha512_file})
+
+    if [[ "${archive_sha512_hash}" != "${archive_sha512_file_hash}" ]]; then
+        echo "SHA512 mismatch: ${archive_sha512_hash} <> ${archive_sha512_file_hash}"
+        exit 1
+    fi
+done
