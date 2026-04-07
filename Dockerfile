@@ -10,7 +10,7 @@ RUN dnf update -y && \
     dnf clean all
 
 RUN if [[ "$(arch)" == "x86_64" ]]; then jdk_arch="x64"; else jdk_arch="$(arch)"; fi && \
-    curl -ksL "https://download.oracle.com/java/21/archive/jdk-${JDK_VERSION}_linux-${jdk_arch}_bin.rpm" \
+    curl -sL "https://download.oracle.com/java/21/archive/jdk-${JDK_VERSION}_linux-${jdk_arch}_bin.rpm" \
         -o "/tmp/jdk-${JDK_VERSION}_linux-${jdk_arch}_bin.rpm" && \
     dnf -y install "/tmp/jdk-${JDK_VERSION}_linux-${jdk_arch}_bin.rpm" && \
     dnf clean all && \
@@ -20,13 +20,13 @@ ENV JAVA_HOME="/etc/alternatives/java_jdk_21_oracle"
 
 COPY resources/ /usr/local/bin/
 
-RUN curl -ksL "https://downloads.apache.org/ant/binaries/apache-ant-${ANT_VERSION}-bin.tar.gz" \
+RUN curl -sL "https://downloads.apache.org/ant/binaries/apache-ant-${ANT_VERSION}-bin.tar.gz" \
         -o "/tmp/apache-ant-${ANT_VERSION}-bin.tar.gz" && \
-    curl -ksL "https://downloads.apache.org/ant/binaries/apache-ant-${ANT_VERSION}-bin.tar.gz.sha512" \
+    curl -sL "https://downloads.apache.org/ant/binaries/apache-ant-${ANT_VERSION}-bin.tar.gz.sha512" \
         -o "/tmp/apache-ant-${ANT_VERSION}-bin.tar.gz.sha512" && \
-    curl -ksL "https://downloads.apache.org/ant/ivy/${IVY_VERSION}/apache-ivy-${IVY_VERSION}-bin.tar.gz" \
+    curl -sL "https://downloads.apache.org/ant/ivy/${IVY_VERSION}/apache-ivy-${IVY_VERSION}-bin.tar.gz" \
         -o "/tmp/apache-ivy-${IVY_VERSION}-bin.tar.gz" && \
-    curl -ksL "https://downloads.apache.org/ant/ivy/${IVY_VERSION}/apache-ivy-${IVY_VERSION}-bin.tar.gz.sha512" \
+    curl -sL "https://downloads.apache.org/ant/ivy/${IVY_VERSION}/apache-ivy-${IVY_VERSION}-bin.tar.gz.sha512" \
         -o "/tmp/apache-ivy-${IVY_VERSION}-bin.tar.gz.sha512" && \
     validate-sha512sums "/tmp/apache-ant-${ANT_VERSION}-bin.tar.gz /tmp/apache-ivy-${IVY_VERSION}-bin.tar.gz"
 
